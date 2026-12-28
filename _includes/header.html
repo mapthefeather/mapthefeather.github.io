@@ -1,0 +1,27 @@
+{%- comment %} 상단 왼쪽에는 사이트 이름(_config.yml 의 title)이 나옵니다. {% endcomment -%}
+{%- assign home_name = site.title -%}
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="{{ base | append: '/' | relative_url }}" aria-label="{{ t.home_label | replace: '[name]', home_name }}">{% include pict.html name="bird" %}<span>{{ home_name }}</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-open="{{ t.menu }}" data-close="{{ t.close }}">{{ t.menu }}</button>
+    <nav id="site-nav" class="site-nav" aria-label="{{ t.nav_label }}">
+      <ul>
+        {%- for item in site.data.navigation %}
+        {%- if item.only_with_posts and site.posts.size == 0 %}{% continue %}{% endif %}
+        {%- assign item_url = base | append: item.url %}
+        <li><a href="{{ item_url | relative_url }}"{% if page.url == item_url %} aria-current="page"{% endif %}>{% include tr.html o=item k="title" %}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- comment %} 언어 전환: 같은 페이지의 다른 언어 버전으로 갑니다. {% endcomment %}
+    <div class="lang-switch" role="group" aria-label="{{ t.lang_label }}">
+      {%- if L == "ko" %}
+      <a href="{{ alt_url | relative_url }}" lang="en" hreflang="en" aria-label="English">ENG</a>
+      <span aria-current="true" aria-label="한국어">KOR</span>
+      {%- else %}
+      <span aria-current="true" aria-label="English">ENG</span>
+      <a href="{{ alt_url | relative_url }}" lang="ko" hreflang="ko" aria-label="한국어">KOR</a>
+      {%- endif %}
+    </div>
+  </div>
+</header>

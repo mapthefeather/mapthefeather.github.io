@@ -1,0 +1,63 @@
+{%- comment %}
+  Publications 페이지 (영문과 한국어가 함께 씁니다).
+  - 논문: _data/publications.yml
+  - 학회 발표: _data/presentations.yml
+{% endcomment -%}
+{%- include lang.html -%}
+{%- assign papers = site.data.publications %}
+{%- assign talks = site.data.presentations %}
+{%- if papers.size > 0 or talks.size > 0 %}
+{%- if papers.size > 0 and talks.size > 0 %}
+<nav class="pub-jump" aria-label="{{ t.types_label }}">
+  <a href="#articles">{{ t.articles }} <span>{{ papers.size }}</span></a>
+  <a href="#presentations">{{ t.talks }} <span>{{ talks.size }}</span></a>
+</nav>
+{%- endif %}
+
+{%- if papers.size > 0 %}
+<section class="pub-part" aria-labelledby="articles">
+  <div class="pub-part-head">
+    <h2 id="articles">{{ t.articles }}</h2>
+  </div>
+  {%- assign years = papers | group_by: "year" | sort: "name" | reverse %}
+  {%- for y in years %}
+  <div class="pub-year-block">
+    <h3 class="year">{{ y.name }}</h3>
+    <ol class="paper-list">
+      {%- for paper in y.items %}
+      {% include paper.html paper=paper %}
+      {%- endfor %}
+    </ol>
+  </div>
+  {%- endfor %}
+</section>
+{%- endif %}
+
+{%- if talks.size > 0 %}
+<section class="pub-part" aria-labelledby="presentations">
+  <div class="pub-part-head">
+    <h2 id="presentations">{{ t.talks }}</h2>
+  </div>
+  {%- assign talk_years = talks | group_by: "year" | sort: "name" | reverse %}
+  <div class="talk-years">
+    {%- for y in talk_years %}
+    <details class="talk-year"{% if forloop.first %} open{% endif %}>
+      <summary><span class="talk-year-label">{{ y.name }}</span><span class="talk-count">{% if y.items.size == 1 %}{{ t.talk_one | replace: "[n]", y.items.size }}{% else %}{{ t.talk_many | replace: "[n]", y.items.size }}{% endif %}</span></summary>
+      <ul class="talk-list">
+        {%- for talk in y.items %}
+        {%- capture talk_text %}{% include tr.html o=talk k="text" %}{% endcapture %}
+        {%- for mine in site.profile.cite_as %}
+          {%- assign bold = "<strong>" | append: mine | append: "</strong>" %}
+          {%- assign talk_text = talk_text | replace: mine, bold %}
+        {%- endfor %}
+        <li{% if talk.placeholder %} class="is-example"{% endif %}>{% if talk.placeholder %}<span class="example-tag">{{ t.example }}</span> {% endif %}{{ talk_text }}</li>
+        {%- endfor %}
+      </ul>
+    </details>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+{%- else %}
+<p class="empty">{{ t.no_pubs }}</p>
+{%- endif %}

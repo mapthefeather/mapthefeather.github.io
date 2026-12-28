@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{%- include lang.html %}
+<header class="page-head wrap">
+  <h1>{{ page.title }}{% if page.title_alt %} <span class="h1-alt" lang="{{ alt_lang }}">{{ page.title_alt }}</span>{% endif %}</h1>
+  {% if page.intro %}<p class="lede">{{ page.intro }}</p>{% endif %}
+</header>
+<div class="page-body wrap">
+  {% if page.prose %}<div class="prose">{{ content }}</div>{% else %}{{ content }}{% endif %}
+</div>

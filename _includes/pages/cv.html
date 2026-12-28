@@ -1,0 +1,26 @@
+{%- comment %} CV 페이지 (영문과 한국어가 함께 씁니다). 내용은 _data/cv.yml 에서 고치세요. {% endcomment -%}
+{%- include lang.html -%}
+{%- assign me = site.profile %}
+{%- if me.cv_pdf %}
+<p class="cv-download"><a class="btn btn-dark" href="{{ me.cv_pdf | relative_url }}">{{ t.cv_download }}</a></p>
+{%- endif %}
+{%- for sec in site.data.cv %}
+<section class="cv-section">
+  <h2>{% include tr.html o=sec k="section" %}</h2>
+  <ul class="cv-rows">
+    {%- for e in sec.entries %}
+    {%- capture e_what %}{% include tr.html o=e k="what" %}{% endcapture %}
+    {%- capture e_where %}{% include tr.html o=e k="where" %}{% endcapture %}
+    {%- capture e_note %}{% include tr.html o=e k="note" %}{% endcapture %}
+    <li class="cv-row">
+      <span class="cv-when">{% include tr.html o=e k="when" %}</span>
+      <span class="cv-main">
+        {%- if e_what != "" %}<span class="cv-what">{{ e_what }}</span><span class="cv-where">{{ e_where }}</span>
+        {%- else %}<span class="cv-what">{{ e_where }}</span>{% endif %}
+        {%- if e_note != "" %}<span class="cv-note">{{ e_note }}</span>{% endif %}
+      </span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

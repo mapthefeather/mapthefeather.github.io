@@ -1,0 +1,6 @@
+{%- comment -%}
+  데이터에서 지금 언어에 맞는 값을 꺼냅니다. 한국어 페이지에서는 "이름_ko" 항목을 쓰고, 없으면 영문을 씁니다.
+  사용법: {% include tr.html o=area k="summary" %}  →  영문: area.summary / 한국어: area.summary_ko
+{%- endcomment -%}
+{%- assign tr_key = include.k | append: "_ko" -%}
+{%- if L == "ko" and include.o[tr_key] -%}{{- include.o[tr_key] -}}{%- else -%}{{- include.o[include.k] -}}{%- endif -%}

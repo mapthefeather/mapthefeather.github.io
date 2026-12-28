@@ -1,0 +1,21 @@
+{%- comment -%}
+  지금 페이지의 언어를 정합니다. 페이지 맨 위에 lang: ko 가 있으면 한국어, 없으면 영어입니다.
+  L        : 지금 언어 (en / ko)          base    : 링크 앞에 붙는 주소 ("" 또는 "/ko")
+  t        : 지금 언어의 문구 (_data/ui.yml)   t_alt   : 다른 언어의 문구
+  alt_lang : 다른 언어                    alt_url : 같은 페이지의 다른 언어 주소
+{%- endcomment -%}
+{%- assign L = page.lang | default: "en" -%}
+{%- if L == "ko" -%}
+  {%- assign base = "/ko" -%}
+  {%- assign alt_lang = "en" -%}
+  {%- assign alt_url = page.url | remove_first: "/ko" -%}
+{%- else -%}
+  {%- assign base = "" -%}
+  {%- assign alt_lang = "ko" -%}
+  {%- assign alt_url = "/ko" | append: page.url -%}
+{%- endif -%}
+{%- if page.alt_url -%}{%- assign alt_url = page.alt_url -%}{%- endif -%}
+{%- comment -%} 글(_posts)은 한 가지 언어로만 쓰므로, 글 페이지의 언어 전환은 다른 언어의 글 목록으로 갑니다. {%- endcomment -%}
+{%- if page.layout == "post" -%}{%- assign alt_url = "/ko/notes/" -%}{%- endif -%}
+{%- assign t = site.data.ui[L] -%}
+{%- assign t_alt = site.data.ui[alt_lang] -%}

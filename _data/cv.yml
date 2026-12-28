@@ -1,0 +1,62 @@
+# =====================================================================
+#  이력 (CV)
+#  section 하나가 CV의 한 부분입니다. 새 부분이 필요하면 section 을 통째로 복사해서 추가하세요.
+#    when  : 기간 (예: Jul 2021 – Jan 2023). when_ko 는 한국어 페이지용 (예: 2021. 7. – 2023. 1.)
+#    what  : 학위, 직책, 수상 이름 등
+#    where : 기관
+#    note  : 덧붙일 말 (선택)
+#    home  : true 면 홈 화면의 "Background / 이력"에도 나옵니다.
+#  _ko 가 붙은 항목은 한국어 페이지에 나옵니다.
+#
+#  ※ 지금은 알려 주신 내용(경력 두 곳, 석사 학위)만 들어 있습니다. 직책과 학사 학위 등을 채워 주세요.
+#  ※ 현재 소속을 따로 내세우지 않고, 경력 가운데 하나로만 적습니다.
+# =====================================================================
+
+- section: Experience
+  section_ko: 경력
+  entries:
+    - when: Nov 2024 – present
+      when_ko: 2024. 11. – 현재
+      what:                                  # 직책 (예: Researcher / 연구원)
+      what_ko:
+      where: "National Agricultural Satellite Center, National Institute of Agricultural Sciences"
+      where_ko: 국립농업과학원 농업위성센터
+      home: true
+    - when: Jul 2021 – Jan 2023
+      when_ko: 2021. 7. – 2023. 1.
+      what:                                  # 직책 (예: Researcher / 연구원)
+      what_ko:
+      where: "Research Center for Endangered Species, National Institute of Ecology"
+      where_ko: 국립생태원 멸종위기종복원센터
+      note: Bird team
+      note_ko: 조류팀
+      home: true
+
+- section: Education
+  section_ko: 학력
+  entries:
+    - when: Feb 2024
+      when_ko: 2024. 2.
+      what: M.S.
+      what_ko: 석사
+      where: Chonnam National University
+      where_ko: 전남대학교
+      note: "EcoBiochemistry Laboratory (advisor: Prof. Dong Ha Nam)"
+      note_ko: "생태생화학 연구실 (지도교수: 남동하)"
+      home: true
+
+# 아래는 쓰는 법을 보여 주는 예시입니다. 맨 앞의 # 을 지우고 내용을 바꾸면 화면에 나옵니다.
+#    - when: 20XX – 20XX
+#      what: B.S.
+#      what_ko: 학사
+#      where: University name
+#      where_ko: 대학교 이름
+#
+# - section: Awards
+#   section_ko: 수상
+#   entries:
+#     - when: 20XX
+#       what: Award name
+#       what_ko: 상 이름
+#       where: Society or organization
+#       where_ko: 학회 또는 기관

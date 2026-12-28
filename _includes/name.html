@@ -1,0 +1,9 @@
+{%- comment -%} 이름: 영문 페이지는 영문 이름 + 작은 한글 이름, 한국어 페이지는 그 반대입니다. {%- endcomment -%}
+{%- assign named = include.person -%}
+{%- if L == "ko" -%}
+  {%- if named.name_ko -%}{{ named.name_ko }}{% if named.name %} <span class="name-alt" lang="en">{{ named.name }}</span>{% endif %}
+  {%- else -%}<span lang="en">{{ named.name }}</span>{%- endif -%}
+{%- else -%}
+  {%- if named.name -%}{{ named.name }}{% if named.name_ko %} <span class="name-alt" lang="ko">{{ named.name_ko }}</span>{% endif %}
+  {%- else -%}<span lang="ko">{{ named.name_ko }}</span>{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,82 @@
+# =====================================================================
+#  화면 곳곳의 짧은 문구 (버튼, 제목, 안내 글)
+#  en 아래는 영문 페이지, ko 아래는 한국어 페이지(/ko/)에 나옵니다.
+#  같은 이름의 항목이 두 언어에 하나씩 있으니, 고칠 때는 양쪽을 함께 고쳐 주세요.
+#  [n], [name] 은 숫자나 이름이 자동으로 들어가는 자리이니 지우지 마세요.
+# =====================================================================
+
+en:
+  skip: Skip to content
+  home_label: "[name], home"
+  menu: Menu
+  close: Close
+  nav_label: Main
+  lang_label: Language
+  photo_alt: "Photo of [name]"
+  example: Example
+
+  # 홈
+  hero_figure: "Illustration: a bird's track linking two sets of home-range contours, drawn over a grid of satellite image pixels."
+  btn_research: Research
+  btn_cv: CV
+  interests_title: Research interests
+  background_title: Background
+  cv_all: Full CV
+  papers_title: Selected publications
+  papers_all: All publications
+
+  # Research
+  no_projects: Projects will be listed here.
+
+  # Publications
+  types_label: Publication types
+  articles: Journal articles
+  talks: Conference presentations
+  talk_one: "[n] presentation"
+  talk_many: "[n] presentations"
+  no_pubs: Publications will be listed here.
+
+  # CV
+  cv_download: Download CV (PDF)
+
+  # Notes
+  no_notes: No notes yet.
+  back_to_notes: All notes
+
+ko:
+  skip: 본문으로 건너뛰기
+  home_label: "[name] 홈"
+  menu: 메뉴
+  close: 닫기
+  nav_label: 주 메뉴
+  lang_label: 언어
+  photo_alt: "[name] 사진"
+  example: 예시
+
+  # 홈
+  hero_figure: "그림: 위성영상 격자 위에 두 곳의 행동권 등치선과 그 사이를 잇는 새의 이동경로가 그려져 있습니다."
+  btn_research: 연구
+  btn_cv: 이력
+  interests_title: 관심 분야
+  background_title: 이력
+  cv_all: 전체 이력 보기
+  papers_title: 대표 논문
+  papers_all: 전체 보기
+
+  # Research
+  no_projects: 프로젝트를 추가하면 여기에 나옵니다.
+
+  # Publications
+  types_label: 실적 종류
+  articles: 논문
+  talks: 학회 발표
+  talk_one: "[n]건"
+  talk_many: "[n]건"
+  no_pubs: 논문과 발표를 추가하면 여기에 나옵니다.
+
+  # CV
+  cv_download: CV 내려받기 (PDF)
+
+  # Notes
+  no_notes: 아직 올린 글이 없습니다.
+  back_to_notes: 글 목록

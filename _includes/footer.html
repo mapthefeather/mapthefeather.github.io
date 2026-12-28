@@ -1,0 +1,16 @@
+{%- assign me = site.profile -%}
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; {{ site.time | date: "%Y" }} {% if L == "ko" and me.name_ko %}{{ me.name_ko }}{% else %}{{ me.name }}{% endif %}</p>
+    {%- if me.email or me.links %}
+    <ul class="footer-links">
+      {%- if me.email %}
+      <li><a href="mailto:{{ me.email }}">{{ me.email }}</a></li>
+      {%- endif %}
+      {%- for link in me.links %}
+      <li><a href="{{ link.url }}">{% include tr.html o=link k="label" %}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</footer>

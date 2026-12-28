@@ -1,0 +1,37 @@
+{%- comment %} Research 페이지 (영문과 한국어가 함께 씁니다). 내용은 _data/projects.yml 에서 고치세요. {% endcomment -%}
+{%- include lang.html -%}
+{%- if site.data.projects.size > 0 %}
+{%- for g in site.data.projects %}
+<section class="project-group">
+  <h2>{% include tr.html o=g k="group" %}</h2>
+  <div class="projects">
+    {%- for p in g.items %}
+    <article class="project{% if p.placeholder %} is-example{% endif %}">
+      <p class="project-when">{% capture p_role %}{% include tr.html o=p k="role" %}{% endcapture %}{{ p_role }}{% if p_role != "" and p.period %}<br>{% endif %}{{ p.period }}</p>
+      <div class="project-main">
+        {%- if p.placeholder %}<p class="example-tag">{{ t.example }}</p>{% endif %}
+        <h3>{% include tr.html o=p k="title" %}</h3>
+        {%- capture p_summary %}{% include tr.html o=p k="summary" %}{% endcapture %}
+        {%- if p_summary != "" %}<p class="project-summary">{{ p_summary }}</p>{% endif %}
+        {%- if p.image %}<img class="project-image" src="{{ p.image | relative_url }}" alt="" loading="lazy">{% endif %}
+        {%- if p.keywords %}
+        <ul class="tag-row">
+          {%- for k in p.keywords %}<li>{{ k }}</li>{% endfor %}
+        </ul>
+        {%- endif %}
+        {%- if p.links %}
+        <ul class="link-row">
+          {%- for link in p.links %}
+          <li><a href="{% if link.url contains '://' %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}">{% include tr.html o=link k="label" %}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+{%- endfor %}
+{%- else %}
+<p class="empty">{{ t.no_projects }}</p>
+{%- endif %}

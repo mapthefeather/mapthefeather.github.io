@@ -1,0 +1,60 @@
+# =====================================================================
+#  개인 사이트 기본 설정
+#  이 파일을 고쳐서 저장(commit)하면 GitHub가 1~2분 안에 사이트를 다시 만듭니다.
+#  ※ 따옴표(")와 들여쓰기(스페이스 2칸)를 지워지지 않게 조심하세요.
+# =====================================================================
+
+title: Map the Feather                       # 사이트 이름. 상단 왼쪽과 브라우저 탭에 나옵니다.
+tagline: So-Young Lee                        # 첫 페이지의 브라우저 탭 제목에서 사이트 이름 뒤에 붙습니다.
+description: >-
+  So-Young Lee studies the home ranges and migration routes of migratory birds
+  using remote sensing and GIS.
+lang: en                                     # 기본 언어. 한국어 페이지는 ko 폴더에 있습니다.
+
+# 내 정보. _ko 가 붙은 항목은 한국어 페이지(/ko/)에 나옵니다. 비워 둔 항목은 화면에 나오지 않습니다.
+profile:
+  name: So-Young Lee
+  name_ko: 이소영
+  affiliation:                               # 이름 아래에 소속을 보이고 싶을 때만 적습니다 (지금은 비워 둠)
+  affiliation_ko:
+  statement: "From wingbeat to waypoint."                # 첫 화면의 큰 문구
+  statement_ko: "날갯짓에서 좌표까지."
+  statement_sub: "Reading the Earth through the journeys of birds."   # 그 아래 작은 문구 (비워 두면 나오지 않습니다)
+  statement_sub_ko: "새들의 여정으로 지구를 읽습니다."
+  email:                                     # 예: name@example.com
+  cv_pdf:                                    # 예: /assets/files/cv.pdf (CV 페이지에 내려받기 버튼이 생깁니다)
+  links:                                     # 예시처럼 "- label:" 과 "url:" 을 한 쌍씩 적습니다
+  #  - label: Google Scholar
+  #    url: https://scholar.google.com/citations?user=...
+  #  - label: ORCID
+  #    url: https://orcid.org/0000-0000-0000-0000
+  cite_as:                                   # 논문 저자 목록에서 굵게 표시할 내 이름 표기
+    - So-Young Lee
+    - So Young Lee
+    - Lee SY
+    - 이소영
+
+# ---------------------------------------------------------------------
+#  주소 설정
+#  - 저장소 이름이 "계정이름.github.io" 이면 url 만 쓰고 baseurl 은 비워 두세요.
+#  - 저장소 이름이 다른 경우(예: portfolio) baseurl 에 "/portfolio" 를 쓰세요.
+# ---------------------------------------------------------------------
+url: "https://mapthefeather.github.io"       # GitHub 조직 mapthefeather 의 사이트 주소
+baseurl: ""
+
+# ---------------------------------------------------------------------
+#  아래는 고칠 필요 없는 기술 설정입니다.
+# ---------------------------------------------------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+permalink: /notes/:year/:title/
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

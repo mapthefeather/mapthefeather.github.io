@@ -1,0 +1,14 @@
+{%- comment %} Notes 페이지. 글은 _posts 폴더에 "연도-월-일-제목.md" 이름으로 올립니다 (예: 2026-12-28-first-note.md). {% endcomment -%}
+{%- include lang.html -%}
+{%- if site.posts.size > 0 %}
+<ul class="note-list">
+  {%- for post in site.posts %}
+  <li>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y. %-m. %-d." }}</time>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="empty">{{ t.no_notes }}</p>
+{%- endif %}

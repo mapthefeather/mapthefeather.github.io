@@ -1,0 +1,15 @@
+# 상단 메뉴. 순서를 바꾸거나 줄을 지우면 메뉴도 바뀝니다.
+# title 은 영문 페이지, title_ko 는 한국어 페이지에 나옵니다. (한국어 주소 /ko/... 는 자동으로 붙습니다)
+- title: Research
+  title_ko: 연구
+  url: /research/
+- title: Publications
+  title_ko: 논문·발표
+  url: /publications/
+- title: CV
+  title_ko: 이력
+  url: /cv/
+- title: Notes
+  title_ko: 글
+  url: /notes/
+  only_with_posts: true     # 글(_posts 폴더)이 하나라도 있을 때만 메뉴에 나옵니다

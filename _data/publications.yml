@@ -1,0 +1,32 @@
+# =====================================================================
+#  논문 목록 (Publications 페이지). 새 논문은 맨 위에 추가하세요. 연도별로 자동 정리됩니다.
+#    title     : 논문 제목. 학명은 <i>...</i> 로 감싸면 기울임꼴이 됩니다.
+#    authors   : 저자. _config.yml 의 cite_as 에 적은 내 이름 표기는 자동으로 굵게 나옵니다. * 는 교신저자.
+#    journal   : 학술지 이름
+#    details   : 권(호): 쪽
+#    year      : 출판 연도
+#    doi       : DOI 번호만 (예: 10.1016/j.envpol.2018.01.001). 있으면 제목에 링크가 걸립니다.
+#    url       : DOI 가 없을 때 대신 쓸 링크
+#    pdf       : assets/files 폴더에 올린 PDF 경로
+#    highlight : true 면 홈 화면의 "Selected publications / 대표 논문"에도 나옵니다.
+#
+#  title_ko, authors_ko, journal_ko : 한국어 페이지에 나올 내용 (국문 논문일 때. 비워 두면 영문이 그대로 나옵니다)
+# =====================================================================
+
+- title: "Environmental Changes Associated with Colonial Breeding of Saunders's Gulls (<i>Saundersilarus saundersi</i>) on Reclaimed Coastal Habitats"
+  authors: "So-Young Lee, Seon-Ju Lee, Heonwoo Park, Bo-Yeon Hwang, Dong-Ha Nam*, Jongmin Yoon*"
+  journal: Birds
+  details: "7(4): 73"
+  year: 2026
+  doi: 10.3390/birds7040073
+  highlight: true
+
+- title: "Rice Cultivation Area Estimation Using Sentinel-1/2 Imagery: Focus on Classification Methods and Farm Map Integration Strategies"
+  title_ko: "Sentinel-1/2 영상 기반 벼 재배면적 추정: 분류 기법과 팜맵 연계 방안을 중심으로"
+  authors: "Geun-Ho Kwak, Jae-Hyun Ryu, Soo-Jin Lee, So Young Lee, Young-Ah Jeon, Suk Young Hong, Lak-Yeong Choi, Kyung-Do Lee*"
+  authors_ko: "곽근호, 류재현, 이수진, 이소영, 전영아, 홍석영, 최락영, 이경도*"
+  journal: Korean Journal of Remote Sensing
+  journal_ko: 대한원격탐사학회지
+  details: "41(3): 551–564"
+  year: 2025
+  doi: 10.7780/kjrs.2025.41.3.5
