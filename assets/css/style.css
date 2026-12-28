@@ -215,11 +215,13 @@ html[lang="ko"] .intro-statement { line-height: 1.45; max-width: 20ch; }
 .interest-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
 /* ---------- 픽토그램 ---------- */
 .pict { flex: none; display: block; width: 60px; height: 60px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.pict-body, .pict-dot, .pict-stop { fill: var(--ink); stroke: none; }
-.pict-stop { stroke: var(--soft); stroke-width: 2; paint-order: stroke; }
+.pict-body, .pict-dot { fill: var(--ink); stroke: none; }
+.pict-fix { fill: var(--ink); stroke: var(--pict-bg, var(--soft)); stroke-width: 2; paint-order: stroke; transform-box: fill-box; transform-origin: center; }
+.pict-ring { stroke: var(--c-orange); stroke-width: 1.6; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .pict-iso-out { stroke: var(--link); stroke-dasharray: 1.5 5; }
 .pict-iso-in { stroke: var(--link); fill: color-mix(in srgb, var(--c-green) 20%, #fff); }
-.pict-path { stroke: var(--c-orange); stroke-dasharray: 5 5; }
+.pict-path, .pict-path-base { stroke: var(--c-orange); }
+.pict-path-base { opacity: 0.22; }
 .pict-prey { fill: color-mix(in srgb, var(--c-orange) 22%, #fff); }
 .pict-box { stroke: var(--c-blue); stroke-width: 2.6; }
 .pict-tag { fill: var(--c-blue); stroke: none; }
@@ -262,9 +264,13 @@ html[lang="ko"] .intro-statement { line-height: 1.45; max-width: 20ch; }
   .pict-turn rect:nth-child(3) { animation-delay: 1.4s; }
   .pict-lock { transform-origin: 32px 37px; animation: pict-lock 5s ease-out infinite; }
   .pict-tag { animation: pict-tag 5s ease-out infinite; }
-  @supports (offset-path: path("M0 0")) {
-    .pict-fly { transform: none; offset-path: path("M13 52C24 49 27 33 39 28C47 25 52 17 57 9"); offset-rotate: 0deg; animation: pict-fly 7s ease-in-out infinite; }
-  }
+  .pict-path { stroke-dasharray: 100; animation: pict-draw 6s linear infinite; }
+  .pict-fix { animation: pict-fix-1 6s linear infinite; }
+  .pict-fix:nth-of-type(3) { animation-name: pict-fix-2; }
+  .pict-fix:nth-of-type(4) { animation-name: pict-fix-3; }
+  .pict-fix:nth-of-type(5) { animation-name: pict-fix-4; }
+  .pict-fix-now { animation-name: pict-fix-5 !important; }
+  .pict-ring { animation: pict-ring 6s ease-out infinite; }
 }
 @keyframes pict-flap-l { 0%, 100% { transform: rotate(16deg); } 50% { transform: rotate(-20deg); } }
 @keyframes pict-flap-r { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(20deg); } }
@@ -274,13 +280,13 @@ html[lang="ko"] .intro-statement { line-height: 1.45; max-width: 20ch; }
 @keyframes pict-beam { to { stroke-dashoffset: -6.5; } }
 @keyframes pict-lock { 0%, 8% { transform: scale(1.28); opacity: 0; } 20%, 86% { transform: scale(1); opacity: 1; } 94%, 100% { transform: scale(1); opacity: 0; } }
 @keyframes pict-tag { 0%, 22% { opacity: 0; } 30%, 86% { opacity: 1; } 94%, 100% { opacity: 0; } }
-@keyframes pict-fly {
-  0% { offset-distance: 0%; opacity: 0; }
-  6% { opacity: 1; }
-  38% { offset-distance: 52%; }
-  52% { offset-distance: 52%; }
-  88% { offset-distance: 100%; opacity: 1; }
-  96%, 100% { offset-distance: 100%; opacity: 0; }
+@keyframes pict-draw { 0% { stroke-dashoffset: 100; opacity: 1; } 60%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes pict-fix-1 { 0% { opacity: 0; transform: scale(0.2); } 4% { opacity: 1; transform: scale(1.3); } 8%, 88% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+@keyframes pict-fix-2 { 0%, 15% { opacity: 0; transform: scale(0.2); } 19% { opacity: 1; transform: scale(1.3); } 23%, 88% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+@keyframes pict-fix-3 { 0%, 33% { opacity: 0; transform: scale(0.2); } 37% { opacity: 1; transform: scale(1.3); } 41%, 88% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+@keyframes pict-fix-4 { 0%, 45% { opacity: 0; transform: scale(0.2); } 49% { opacity: 1; transform: scale(1.3); } 53%, 88% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+@keyframes pict-fix-5 { 0%, 58% { opacity: 0; transform: scale(0.2); } 62% { opacity: 1; transform: scale(1.4); } 66%, 88% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+@keyframes pict-ring { 0%, 62% { opacity: 0; transform: scale(0.6); } 66% { opacity: 0.9; transform: scale(0.6); } 86%, 100% { opacity: 0; transform: scale(2.2); } }
 }
 
 /* ---------- 이력 (홈과 CV 페이지) ---------- */

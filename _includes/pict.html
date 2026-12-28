@@ -14,9 +14,10 @@
   <path class="pict-iso-in" d="M21 34C21 26 28 21 36 22C43 23 47 29 45 37C43 43 36 46 29 44C24 42 21 39 21 34Z"/>
   <g transform="translate(33.5 34)"><g class="pict-hover">{{ bird_glyph }}</g></g>
 {%- when "route" %}
-  <path class="pict-path" d="M13 52C24 49 27 33 39 28C47 25 52 17 57 9"/>
-  <circle class="pict-stop" cx="13" cy="52" r="3.2"/><circle class="pict-stop" cx="39" cy="28" r="3.2"/>
-  <g class="pict-fly" transform="translate(50 17)">{{ bird_glyph }}</g>
+  <path class="pict-path-base" d="M13 52C24 49 27 33 39 28C47 25 52 17 57 9"/>
+  <path class="pict-path" pathLength="100" d="M13 52C24 49 27 33 39 28C47 25 52 17 57 9"/>
+  <circle class="pict-ring" cx="57" cy="9" r="4.2"/>
+  <circle class="pict-fix" cx="13" cy="52" r="3"/><circle class="pict-fix" cx="25.6" cy="40.8" r="3"/><circle class="pict-fix" cx="39" cy="28" r="3"/><circle class="pict-fix" cx="49.1" cy="20.4" r="3"/><circle class="pict-fix pict-fix-now" cx="57" cy="9" r="3.6"/>
 {%- when "detect" %}
   <path class="pict-prey" d="M15 42C17 34 25 28 35 28C37 24 41 22 44 23C47 24 48 27 47 29L52 31L47 32.5C46 40 39 46 30 46C25 46 20 45 15 42Z"/>
   <path class="pict-line" d="M15 42L8 46M28 46V51M34 45.5V51"/>
