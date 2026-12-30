@@ -1,17 +1,18 @@
-# 관심 분야. 홈 화면에 이 순서대로 나옵니다.
-# mark 는 이름 앞에 붙는 움직이는 픽토그램: range(행동권) / route(이동경로: 차례로 켜지는 위치 점) / detect(AI 자동 탐지) / change(토지피복 변화) / grid(위성과 영상 격자)
-- title: Home range distribution of migratory birds
-  title_ko: 철새 행동권 분포
-  mark: range
-- title: Migration routes of migratory birds
-  title_ko: 철새 이동경로
-  mark: route
-- title: AI for bird research
-  title_ko: AI를 활용한 조류 연구
-  mark: detect
-- title: Habitat and land-cover change
-  title_ko: 서식지와 토지피복 변화
+# 관심 분야. 홈 화면에 이 순서대로 나옵니다. Research 페이지 항목의 꼬리표로도 쓰입니다(_data/research.yml 의 themes).
+# mark 는 이름 앞에 붙는 움직이는 픽토그램이자 꼬리표 이름:
+#   move(행동권과 이동경로) / habitat(서식지와 복원) / change(토지피복 변화) / grid(위성과 영상 격자) / detect(AI 자동 탐지)
+- title: Home ranges and migration routes of migratory birds
+  title_ko: 철새 행동권과 이동경로
+  mark: move
+- title: Bird habitats and habitat restoration
+  title_ko: 조류 서식지와 서식지 복원
+  mark: habitat
+- title: Land-cover change
+  title_ko: 토지피복 변화
   mark: change
 - title: Remote sensing and GIS
   title_ko: 원격탐사와 GIS
   mark: grid
+- title: AI for bird research
+  title_ko: AI를 활용한 조류 연구
+  mark: detect

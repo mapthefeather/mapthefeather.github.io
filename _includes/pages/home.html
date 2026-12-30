@@ -1,9 +1,10 @@
-{%- comment %} 홈 화면 (영문과 한국어가 함께 씁니다). 이름·소속·소개 문장은 _config.yml 의 profile 에서 고치세요. {% endcomment -%}
+{%- comment %} 홈 화면 (영문과 한국어가 함께 씁니다). 문구는 _config.yml 의 profile 에서 고치세요. 이름은 name_on_home 을 true 로 바꿔야 첫 화면에 나옵니다. {% endcomment -%}
 {%- include lang.html -%}
 {%- assign me = site.profile %}
 <section class="intro">
   <div class="wrap intro-inner">
     <div class="intro-text">
+      {%- if me.name_on_home %}
       {%- if L == "ko" and me.name_ko %}
       <h1><span class="nowrap">{{ me.name_ko }}</span> <span class="name-alt" lang="en">{{ me.name }}</span></h1>
       {%- else %}
@@ -12,6 +13,9 @@
       {%- capture me_aff %}{% include tr.html o=me k="affiliation" %}{% endcapture %}
       {%- if me_aff != "" %}<p class="intro-role">{{ me_aff }}</p>{% endif %}
       <p class="intro-statement">{% include tr.html o=me k="statement" %}</p>
+      {%- else %}
+      <h1 class="intro-headline">{% include tr.html o=me k="statement" %}</h1>
+      {%- endif %}
       {%- capture me_sub %}{% include tr.html o=me k="statement_sub" %}{% endcapture %}
       {%- if me_sub != "" %}<p class="intro-sub">{{ me_sub }}</p>{% endif %}
       <div class="intro-actions">
@@ -24,51 +28,54 @@
 </section>
 
 <section class="section section-soft">
-  <div class="wrap home-columns">
-    <div>
+  <div class="wrap section-split">
+    <div class="section-side">
       <h2 class="section-title">{{ t.interests_title }}</h2>
-      <ul class="interest-list">
-        {%- for item in site.data.interests %}
-        <li>
-          {% include pict.html name=item.mark %}
-          <span class="interest-name">{% include tr.html o=item k="title" %}</span>
-        </li>
-        {%- endfor %}
-      </ul>
     </div>
-    <div>
-      <div class="section-head">
-        <h2 class="section-title">{{ t.background_title }}</h2>
-        <a class="head-link" href="{{ base | append: '/cv/' | relative_url }}">{{ t.cv_all }}</a>
-      </div>
-      <ul class="cv-rows cv-rows-home">
-        {%- for sec in site.data.cv %}
-        {%- for e in sec.entries %}
-        {%- if e.home %}
-        <li class="cv-row">
-          <span class="cv-when">{% include tr.html o=e k="when" %}</span>
-          <span class="cv-main">
-            {%- capture e_what %}{% include tr.html o=e k="what" %}{% endcapture %}
-            {%- capture e_where %}{% include tr.html o=e k="where" %}{% endcapture %}
-            {%- capture e_note %}{% include tr.html o=e k="note" %}{% endcapture %}
-            {%- if e_what != "" %}<span class="cv-what">{{ e_what }}</span><span class="cv-where">{{ e_where }}</span>
-            {%- else %}<span class="cv-what">{{ e_where }}</span>{% endif %}
-            {%- if e_note != "" %}<span class="cv-note">{{ e_note }}</span>{% endif %}
-          </span>
-        </li>
-        {%- endif %}
-        {%- endfor %}
-        {%- endfor %}
-      </ul>
+    <ul class="interest-list">
+      {%- for item in site.data.interests %}
+      <li>
+        {% include pict.html name=item.mark %}
+        <span class="interest-name">{% include tr.html o=item k="title" %}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap section-split">
+    <div class="section-side">
+      <h2 class="section-title">{{ t.background_title }}</h2>
+      <a class="head-link" href="{{ base | append: '/cv/' | relative_url }}">{{ t.cv_all }}</a>
     </div>
+    <ul class="cv-rows cv-rows-home">
+      {%- for sec in site.data.cv %}
+      {%- for e in sec.entries %}
+      {%- if e.home %}
+      <li class="cv-row">
+        <span class="cv-when">{% include tr.html o=e k="when" %}</span>
+        <span class="cv-main">
+          {%- capture e_what %}{% include tr.html o=e k="what" %}{% endcapture %}
+          {%- capture e_where %}{% include tr.html o=e k="where" %}{% endcapture %}
+          {%- capture e_note %}{% include tr.html o=e k="note" %}{% endcapture %}
+          {%- if e_what != "" %}<span class="cv-what">{{ e_what }}</span><span class="cv-where">{{ e_where }}</span>
+          {%- else %}<span class="cv-what">{{ e_where }}</span>{% endif %}
+          {%- if e_note != "" %}<span class="cv-note">{{ e_note }}</span>{% endif %}
+        </span>
+      </li>
+      {%- endif %}
+      {%- endfor %}
+      {%- endfor %}
+    </ul>
   </div>
 </section>
 
 {%- assign picks = site.data.publications | where: "highlight", true %}
 {%- if picks.size > 0 %}
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
+<section class="section section-soft">
+  <div class="wrap section-split">
+    <div class="section-side">
       <h2 class="section-title">{{ t.papers_title }}</h2>
       <a class="head-link" href="{{ base | append: '/publications/' | relative_url }}">{{ t.papers_all }}</a>
     </div>

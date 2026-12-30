@@ -5,16 +5,18 @@
 # =====================================================================
 
 title: Map the Feather                       # 사이트 이름. 상단 왼쪽과 브라우저 탭에 나옵니다.
-tagline: So-Young Lee                        # 첫 페이지의 브라우저 탭 제목에서 사이트 이름 뒤에 붙습니다.
+tagline: From wingbeat to waypoint.          # 첫 페이지의 브라우저 탭 제목에서 사이트 이름 뒤에 붙습니다.
 description: >-
-  So-Young Lee studies the home ranges and migration routes of migratory birds
-  using remote sensing and GIS.
+  Research on the home ranges and migration routes of migratory birds, their habitats
+  and land-cover change, using remote sensing and GIS.
 lang: en                                     # 기본 언어. 한국어 페이지는 ko 폴더에 있습니다.
 
 # 내 정보. _ko 가 붙은 항목은 한국어 페이지(/ko/)에 나옵니다. 비워 둔 항목은 화면에 나오지 않습니다.
 profile:
-  name: So-Young Lee
+  name: So-Young Lee                         # 이름은 CV 페이지 맨 위에만 나옵니다
   name_ko: 이소영
+  name_on_home: false                        # true 로 바꾸면 첫 화면의 큰 제목과 하단 저작권 줄에도 이름이 나옵니다
+  bold_my_name: false                        # true 로 바꾸면 논문 저자 목록에서 내 이름(cite_as)을 굵게 표시합니다
   affiliation:                               # 이름 아래에 소속을 보이고 싶을 때만 적습니다 (지금은 비워 둠)
   affiliation_ko:
   statement: "From wingbeat to waypoint."                # 첫 화면의 큰 문구
@@ -28,7 +30,7 @@ profile:
   #    url: https://scholar.google.com/citations?user=...
   #  - label: ORCID
   #    url: https://orcid.org/0000-0000-0000-0000
-  cite_as:                                   # 논문 저자 목록에서 굵게 표시할 내 이름 표기
+  cite_as:                                   # bold_my_name 이 true 일 때 굵게 표시할 내 이름 표기
     - So-Young Lee
     - So Young Lee
     - Lee SY
@@ -48,6 +50,10 @@ baseurl: ""
 markdown: kramdown
 kramdown:
   input: GFM
+# "나의 탐조일지" 개발 중 안내 화면(/birding-log/) 맨 아래에 붙는 본인용 바로가기 주소.
+# 비워 두면 나오지 않습니다. 본인만 열 수 있는 주소(예: Claude 미리보기)를 적으세요.
+birding_log_owner_url: "https://claude.ai/artifact/16N6SKPRpUWKQrPucxvyTC"   # Claude의 "나의 탐조일지" 미리보기 (본인 계정만 열림)
+
 permalink: /notes/:year/:title/
 plugins:
   - jekyll-seo-tag

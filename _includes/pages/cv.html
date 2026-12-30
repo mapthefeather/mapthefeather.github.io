@@ -1,6 +1,10 @@
 {%- comment %} CV 페이지 (영문과 한국어가 함께 씁니다). 내용은 _data/cv.yml 에서 고치세요. {% endcomment -%}
 {%- include lang.html -%}
 {%- assign me = site.profile %}
+<p class="cv-name">
+  {%- if L == "ko" and me.name_ko %}{{ me.name_ko }} <span class="name-alt" lang="en">{{ me.name }}</span>
+  {%- else %}{{ me.name }}{% if me.name_ko %} <span class="name-alt" lang="ko">{{ me.name_ko }}</span>{% endif %}{% endif -%}
+</p>
 {%- if me.cv_pdf %}
 <p class="cv-download"><a class="btn btn-dark" href="{{ me.cv_pdf | relative_url }}">{{ t.cv_download }}</a></p>
 {%- endif %}

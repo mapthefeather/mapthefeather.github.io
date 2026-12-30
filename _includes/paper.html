@@ -1,10 +1,12 @@
 {%- assign p = include.paper -%}
 {%- capture p_authors %}{% include tr.html o=p k="authors" %}{% endcapture -%}
 {%- capture p_title %}{% include tr.html o=p k="title" %}{% endcapture -%}
+{%- if site.profile.bold_my_name -%}
 {%- for mine in site.profile.cite_as -%}
   {%- assign bold = "<strong>" | append: mine | append: "</strong>" -%}
   {%- assign p_authors = p_authors | replace: mine, bold -%}
 {%- endfor -%}
+{%- endif -%}
 <li class="paper{% if p.placeholder %} is-example{% endif %}">
   {%- if p.placeholder %}<p class="example-tag">{{ t.example }}</p>{% endif %}
   <p class="paper-title">
@@ -13,7 +15,7 @@
     {%- else -%}{{ p_title }}{%- endif -%}
   </p>
   <p class="paper-authors">{{ p_authors }}</p>
-  <p class="paper-venue"><cite>{% include tr.html o=p k="journal" %}</cite>{% if p.details %}, {{ p.details }}{% endif %} ({{ p.year }}){% if p.note %}. {% include tr.html o=p k="note" %}{% endif %}</p>
+  <p class="paper-venue">{% if p.publisher %}{% include tr.html o=p k="publisher" %}{% else %}<cite>{% include tr.html o=p k="journal" %}</cite>{% endif %}{% if p.details %}, {{ p.details }}{% endif %} ({{ p.year }}){% if p.note %}. {% include tr.html o=p k="note" %}{% endif %}</p>
   {%- if p.pdf %}
   <p class="paper-meta"><a href="{{ p.pdf | relative_url }}">PDF</a></p>
   {%- endif %}

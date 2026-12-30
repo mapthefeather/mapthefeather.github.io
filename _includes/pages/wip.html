@@ -1,0 +1,17 @@
+{%- comment %}
+  "개발 중" 안내 화면. 아직 공개하지 않은 도구의 바로가기가 여기로 옵니다.
+  문구는 각 페이지 파일(birding-log.html, ko/birding-log.html)의 맨 위에서 고칩니다.
+  _config.yml 의 birding_log_owner_url 에 주소를 적으면 맨 아래에 작은 바로가기가 생깁니다.
+  그 주소는 권한이 있는 사람만 열 수 있어야 합니다(이 화면과 링크 자체는 누구에게나 보입니다).
+{% endcomment -%}
+{%- include lang.html -%}
+<section class="wip wrap">
+  {% include figure-wip.html %}
+  <p class="wip-status">{{ page.status }}</p>
+  <h1>{{ page.title }}</h1>
+  <p class="wip-sum">{{ page.summary }}</p>
+  <p class="wip-back"><a class="btn btn-line" href="{{ base | append: '/research/' | relative_url }}">{{ page.back_label }}</a></p>
+  {%- if site.birding_log_owner_url and site.birding_log_owner_url != "" %}
+  <p class="wip-owner"><a href="{{ site.birding_log_owner_url }}" target="_blank" rel="noopener">{{ page.owner_label }}</a></p>
+  {%- endif %}
+</section>

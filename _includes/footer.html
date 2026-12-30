@@ -1,7 +1,7 @@
 {%- assign me = site.profile -%}
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>&copy; {{ site.time | date: "%Y" }} {% if L == "ko" and me.name_ko %}{{ me.name_ko }}{% else %}{{ me.name }}{% endif %}</p>
+    <p>&copy; {{ site.time | date: "%Y" }} {% if me.name_on_home %}{% if L == "ko" and me.name_ko %}{{ me.name_ko }}{% else %}{{ me.name }}{% endif %}{% else %}{{ site.title }}{% endif %}</p>
     {%- if me.email or me.links %}
     <ul class="footer-links">
       {%- if me.email %}

@@ -26,11 +26,13 @@ en:
   papers_all: All publications
 
   # Research
-  no_projects: Projects will be listed here.
+  draft: Details to be added
+  task_label: Task
 
   # Publications
   types_label: Publication types
   articles: Journal articles
+  books: Books
   talks: Conference presentations
   talk_one: "[n] presentation"
   talk_many: "[n] presentations"
@@ -64,11 +66,13 @@ ko:
   papers_all: 전체 보기
 
   # Research
-  no_projects: 프로젝트를 추가하면 여기에 나옵니다.
+  draft: 내용 확인 필요
+  task_label: 담당
 
   # Publications
   types_label: 실적 종류
   articles: 논문
+  books: 참여 저서
   talks: 학회 발표
   talk_one: "[n]건"
   talk_many: "[n]건"

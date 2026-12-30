@@ -13,10 +13,11 @@ GitHub Pages가 이 폴더의 파일로 사이트를 자동으로 만들어 줍�
 |---|---|
 | 사이트 이름(Map the Feather), 내 이름, 첫 화면 문구, 이메일, 링크, 사이트 주소 | `_config.yml` |
 | 상단 메뉴 | `_data/navigation.yml` |
-| 홈 화면의 관심 분야 | `_data/interests.yml` |
 | 이력 (CV 페이지, 홈 화면의 이력) | `_data/cv.yml` |
-| 연구·프로젝트 (Research 페이지) | `_data/projects.yml` |
+| 홈 화면의 관심 분야 | `_data/interests.yml` |
+| 연구 성과·참여 과제·도구 (Research 페이지) | `_data/research.yml` |
 | 논문 | `_data/publications.yml` |
+| 참여 저서 | `_data/books.yml` |
 | 학회 발표 | `_data/presentations.yml` |
 | 글 (Notes 페이지) | `_posts` 폴더 |
 | 버튼, 섹션 제목 같은 짧은 문구 | `_data/ui.yml` |
@@ -27,7 +28,7 @@ GitHub Pages가 이 폴더의 파일로 사이트를 자동으로 만들어 줍�
 | 한글 글꼴 파일 (Pretendard) | `assets/fonts/pretendard` — 고칠 일은 없습니다. 지우면 한글이 기기 기본 글꼴로 보입니다 |
 
 > **공개하기 전에 채워야 할 것**
-> - `_data/projects.yml` 에는 발표한 논문 두 편을 바탕으로 한 연구 소개가 들어 있습니다. 요약은 논문 초록을 바탕으로 적은 것이니 본인 말로 고쳐 주세요.
+> - `_data/research.yml` 의 도구 구역에는 "나의 탐조일지"가 들어 있습니다. 공개하면 `links` 에 주소를 추가하세요.
 > - `_data/presentations.yml` 에는 2025·2026년 대한원격탐사학회 포스터 발표가 제목 없이 들어 있습니다. 발표 제목과 학술대회 이름을 채워 주세요.
 > - `_data/cv.yml` 에는 알려 주신 내용(경력 두 곳, 석사 학위)만 들어 있습니다. 직책, 학사 학위 등을 채워 주세요.
 > - `_config.yml` 의 `email`, `links`, `url` 은 비어 있습니다.
@@ -56,7 +57,7 @@ title: "글 제목"
 
 ### 파일 올리기
 - CV PDF: `assets/files` 폴더에 올리고 `_config.yml` 의 `cv_pdf` 에 경로를 적으면 CV 페이지에 내려받기 버튼이 생깁니다. 예: `cv_pdf: /assets/files/cv.pdf`
-- 프로젝트 그림: `assets/images` 폴더에 올리고 `_data/projects.yml` 의 `image` 에 경로를 적습니다.
+- 프로젝트 그림: `assets/images` 폴더에 올리고 `_data/research.yml` 의 `image` 에 경로를 적습니다.
 
 ### YAML 파일을 고칠 때 주의할 점
 - 들여쓰기는 **스페이스 2칸**입니다. 탭(Tab)은 쓰지 마세요.

@@ -1,0 +1,17 @@
+# =====================================================================
+#  참여 저서 (Publications 페이지의 "Books / 참여 저서"). 새 항목은 맨 위에 추가하세요.
+#    title, title_ko     : 제목
+#    authors, authors_ko : 지은이 (실린 순서 그대로)
+#    publisher, publisher_ko : 펴낸 곳
+#    year                : 발행 연도
+#    url                 : 서지 정보나 원문 링크 (선택). 있으면 제목에 링크가 걸립니다.
+#  항목이 하나도 없으면 이 구역은 화면에 나오지 않습니다.
+# =====================================================================
+
+- title: "검은머리갈매기 인공증식 매뉴얼: 멸종위기 야생동물 (Captive breeding manual for Saunders's Gulls; in Korean)"
+  title_ko: "검은머리갈매기 인공증식 매뉴얼: 멸종위기 야생동물"
+  authors: "권인기, 강승구, 유성연, 주은진, 이선주, 황종경, 이소영, 최한이, 윤종민, 김희종, 윤준희"
+  publisher: National Institute of Ecology
+  publisher_ko: 국립생태원
+  year: 2021
+  url: http://policy.nl.go.kr/search/searchDetail.do?rec_key=SH1_UMO20221301655

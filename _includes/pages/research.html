@@ -1,28 +1,45 @@
-{%- comment %} Research 페이지 (영문과 한국어가 함께 씁니다). 내용은 _data/projects.yml 에서 고치세요. {% endcomment -%}
+{%- comment %}
+  Research 페이지 (영문과 한국어가 함께 씁니다). 내용은 _data/research.yml 에서 고치세요.
+  홈은 "무엇에 관심이 있는지"(관심 분야), 이 페이지는 "무엇을 했는지"(연구, 현장 조사, 도구)를 보여 줍니다.
+  각 항목의 themes 에 적은 관심 분야 이름이 꼬리표로 붙습니다.
+{% endcomment -%}
 {%- include lang.html -%}
-{%- if site.data.projects.size > 0 %}
-{%- for g in site.data.projects %}
+{%- for g in site.data.research %}
+{%- if g.items.size > 0 %}
 <section class="project-group">
   <h2>{% include tr.html o=g k="group" %}</h2>
   <div class="projects">
     {%- for p in g.items %}
     <article class="project{% if p.placeholder %} is-example{% endif %}">
-      <p class="project-when">{% capture p_role %}{% include tr.html o=p k="role" %}{% endcapture %}{{ p_role }}{% if p_role != "" and p.period %}<br>{% endif %}{{ p.period }}</p>
+      <p class="project-when">{% include tr.html o=p k="period" %}</p>
       <div class="project-main">
-        {%- if p.placeholder %}<p class="example-tag">{{ t.example }}</p>{% endif %}
-        <h3>{% include tr.html o=p k="title" %}</h3>
+        {%- if p.placeholder %}<p class="example-tag">{{ t.example }}</p>{% elsif p.draft %}<p class="example-tag">{{ t.draft }}</p>{% endif %}
+        {%- comment %} 제목: 페이지 언어를 따릅니다. 영문 페이지는 공식 영문 제목(title), 없으면 번역(title_gloss), 그것도 없으면 국문 제목. {% endcomment %}
+        {%- if L == "ko" %}{% assign p_title = p.title_ko | default: p.title %}{% else %}{% assign p_title = p.title | default: p.title_gloss | default: p.title_ko %}{% endif %}
+        <h3>{{ p_title }}</h3>
+        {%- capture p_org %}{% include tr.html o=p k="org" %}{% endcapture %}
+        {%- if p_org != "" %}<p class="project-org">{{ p_org }}</p>{% endif %}
+        {%- if L == "ko" %}{% assign p_task = p.task_ko | default: p.task %}{% else %}{% assign p_task = p.task | default: p.task_gloss | default: p.task_ko %}{% endif %}
+        {%- if p_task %}
+        <p class="project-task"><span class="project-task-label">{{ t.task_label }}</span> {{ p_task }}</p>
+        {%- endif %}
         {%- capture p_summary %}{% include tr.html o=p k="summary" %}{% endcapture %}
         {%- if p_summary != "" %}<p class="project-summary">{{ p_summary }}</p>{% endif %}
         {%- if p.image %}<img class="project-image" src="{{ p.image | relative_url }}" alt="" loading="lazy">{% endif %}
-        {%- if p.keywords %}
+        {%- if p.themes or p.keywords %}
         <ul class="tag-row">
+          {%- for m in p.themes %}
+          {%- assign th = site.data.interests | where: "mark", m | first %}
+          {%- if th %}<li class="tag-theme">{% include tr.html o=th k="title" %}</li>{% endif %}
+          {%- endfor %}
           {%- for k in p.keywords %}<li>{{ k }}</li>{% endfor %}
         </ul>
         {%- endif %}
         {%- if p.links %}
         <ul class="link-row">
           {%- for link in p.links %}
-          <li><a href="{% if link.url contains '://' %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}">{% include tr.html o=link k="label" %}</a></li>
+          {%- capture link_url %}{% include tr.html o=link k="url" %}{% endcapture %}
+          <li><a href="{% if link_url contains '://' %}{{ link_url }}{% else %}{{ link_url | relative_url }}{% endif %}">{% include tr.html o=link k="label" %}</a></li>
           {%- endfor %}
         </ul>
         {%- endif %}
@@ -31,7 +48,5 @@
     {%- endfor %}
   </div>
 </section>
-{%- endfor %}
-{%- else %}
-<p class="empty">{{ t.no_projects }}</p>
 {%- endif %}
+{%- endfor %}
